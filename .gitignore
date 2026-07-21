@@ -1,23 +1,16 @@
-# Python
-__pycache__/
-*.pyc
-
 # Virtual Environment
 backend/venv/
 venv/
 
-# Environment variables
+# Python
+__pycache__/
+*.pyc
+
+# Environment
 .env
 
 # VS Code
 .vscode/
 
-# Python cache
-.pytest_cache/
-
-# Uploads (optional)
+# Uploads
 backend/uploads/
-
-# OS files
-.DS_Store
-Thumbs.db
