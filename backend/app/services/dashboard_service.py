@@ -1,9 +1,60 @@
 import pandas as pd
 
 
-def dashboard_summary(file_path):
+def dashboard_summary(
+    file_path,
+    project=None,
+    developer=None,
+    location=None,
+    status=None,
+    search=None,
+):
     # Read the correct sheet
-    df = pd.read_excel(file_path, sheet_name="Consolidated_MIS")
+    df = pd.read_excel(
+        file_path,
+        sheet_name="Consolidated_MIS"
+    )
+
+    # -----------------------------
+    # Apply Filters
+    # -----------------------------
+
+    if project:
+        df = df[df["Project"] == project]
+
+    if developer:
+        df = df[df["Developer"] == developer]
+
+    if location:
+        df = df[df["Location"] == location]
+
+    if status:
+        df = df[
+            df["Status"]
+            .astype(str)
+            .str.lower()
+            == status.lower()
+        ]
+
+    # -----------------------------
+    # Global Search
+    # -----------------------------
+
+    if search:
+        search = search.lower()
+
+        df = df[
+            df["Project"].astype(str).str.lower().str.contains(search, na=False)
+            | df["Developer"].astype(str).str.lower().str.contains(search, na=False)
+            | df["Location"].astype(str).str.lower().str.contains(search, na=False)
+            | df["Unit_ID"].astype(str).str.lower().str.contains(search, na=False)
+            | df["Customer_ID"].astype(str).str.lower().str.contains(search, na=False)
+            | df["Unit_No"].astype(str).str.lower().str.contains(search, na=False)
+        ]
+
+    # -----------------------------
+    # Dashboard Summary
+    # -----------------------------
 
     summary = {
         "total_units": int(len(df)),
@@ -48,7 +99,7 @@ def dashboard_summary(file_path):
 
         "outstanding_amount": float(
             df["Outstanding_INR"].fillna(0).sum()
-        )
+        ),
     }
 
     return summary
