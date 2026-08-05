@@ -1,11 +1,25 @@
-import { Bell, Search, UserCircle } from "lucide-react";
+import { Bell, Search, UserCircle, LogOut } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 function Navbar() {
+  const navigate = useNavigate();
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
   const today = new Date().toLocaleDateString("en-IN", {
     day: "numeric",
     month: "long",
     year: "numeric",
   });
+
+  function handleLogout() {
+  if (!window.confirm("Are you sure you want to logout?")) return;
+
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+
+  navigate("/login");
+}
 
   return (
     <div
@@ -139,24 +153,43 @@ function Navbar() {
 
           <div>
             <div
-              style={{
-                fontWeight: "700",
-                color: "#0F172A",
-              }}
-            >
-              Admin
-            </div>
+  style={{
+    fontWeight: "700",
+    color: "#0F172A",
+  }}
+>
+  {user?.full_name || "Admin"}
+</div>
 
-            <div
-              style={{
-                fontSize: "12px",
-                color: "#64748B",
-              }}
-            >
-              MIS Analyst
-            </div>
+<div
+  style={{
+    fontSize: "12px",
+    color: "#64748B",
+  }}
+>
+  {user?.role || "MIS Analyst"}
+</div>
           </div>
         </div>
+        <button
+  onClick={handleLogout}
+  style={{
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+    background: "#DC2626",
+    color: "#fff",
+    border: "none",
+    padding: "10px 16px",
+    borderRadius: "8px",
+    cursor: "pointer",
+    fontWeight: "600",
+  }}
+>
+  <LogOut size={18} />
+  Logout
+</button>
+
       </div>
     </div>
   );

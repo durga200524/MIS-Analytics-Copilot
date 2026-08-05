@@ -1,12 +1,18 @@
 import os
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
+
 from app.services.excel_reader import read_excel
+from app.auth.dependencies import get_current_user
 
 router = APIRouter()
 
+
 @router.get("/analyze/{filename}")
-def analyze_excel(filename: str):
+def analyze_excel(
+    filename: str,
+    current_user=Depends(get_current_user),
+):
     file_path = os.path.join("uploads", filename)
 
     if not os.path.exists(file_path):

@@ -1,14 +1,19 @@
 import os
 import ollama
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
+from app.auth.dependencies import get_current_user
 from app.services.dashboard_service import dashboard_summary
 
 router = APIRouter()
 
 
 @router.get("/ai/{filename}")
-def ai_copilot(filename: str, question: str):
+def ai_copilot(
+    filename: str,
+    question: str,
+    current_user=Depends(get_current_user),
+):
 
     file_path = os.path.join("uploads", filename)
 

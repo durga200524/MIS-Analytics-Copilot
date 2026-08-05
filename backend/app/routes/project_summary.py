@@ -1,7 +1,9 @@
 import os
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Depends
+
 from app.services.project_summary_service import project_summary
+from app.auth.dependencies import get_current_user
 
 router = APIRouter()
 
@@ -14,6 +16,7 @@ def get_project_summary(
     location: str | None = Query(None),
     status: str | None = Query(None),
     search: str | None = Query(None),
+    current_user=Depends(get_current_user),
 ):
     file_path = os.path.join("uploads", filename)
 

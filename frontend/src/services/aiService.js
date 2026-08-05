@@ -1,13 +1,11 @@
-const API = "http://127.0.0.1:8000";
+import api from "./api";
 
 export async function askAI(filename, question) {
-  const response = await fetch(
-    `${API}/ai/${filename}?question=${encodeURIComponent(question)}`
-  );
+  const response = await api.get(`/ai/${filename}`, {
+    params: {
+      question,
+    },
+  });
 
-  if (!response.ok) {
-    throw new Error("Failed to get AI response");
-  }
-
-  return await response.json();
+  return response.data;
 }

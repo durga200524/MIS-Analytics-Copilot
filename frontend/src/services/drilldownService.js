@@ -1,11 +1,9 @@
-import axios from "axios";
-
-const API_URL = "http://127.0.0.1:8000";
+import api from "./api";
 
 export const getDrilldownData = async (filename, filters = {}) => {
   try {
-    const response = await axios.get(
-      `${API_URL}/drilldown/${filename}`,
+    const response = await api.get(
+      `/drilldown/${filename}`,
       {
         params: {
           project: filters.project,

@@ -1,7 +1,9 @@
 import os
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Depends
+
 from app.services.monthly_trend_service import monthly_trend
+from app.auth.dependencies import get_current_user
 
 router = APIRouter()
 
@@ -14,6 +16,7 @@ def get_monthly_trend(
     location: str | None = Query(None),
     status: str | None = Query(None),
     search: str | None = Query(None),
+    current_user=Depends(get_current_user),
 ):
     file_path = os.path.join("uploads", filename)
 
@@ -23,7 +26,7 @@ def get_monthly_trend(
             detail="File not found."
         )
 
-    result = monthly_trend(
+    return monthly_trend(
         file_path=file_path,
         project=project,
         developer=developer,
@@ -31,5 +34,3 @@ def get_monthly_trend(
         status=status,
         search=search,
     )
-
-    return result

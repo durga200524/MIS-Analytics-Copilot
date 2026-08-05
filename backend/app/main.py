@@ -1,7 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routes.ai_copilot import router as ai_copilot_router
 
+# Authentication
+from app.auth.auth import router as auth_router
+
+# Routes
 from app.routes.upload import router as upload_router
 from app.routes.dashboard import router as dashboard_router
 from app.routes.monthly_trend import router as monthly_trend_router
@@ -14,15 +17,22 @@ from app.routes.analytics import router as analytics_router
 from app.routes.export import router as export_router
 from app.routes.filters import router as filters_router
 from app.routes.drilldown import router as drilldown_router
+from app.routes.ai_copilot import router as ai_copilot_router
 
 app = FastAPI(
     title="MIS Analytics Copilot API",
-    version="1.0.0"
+    version="1.0.0",
 )
+
+# ==========================
+# CORS
+# ==========================
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -31,6 +41,8 @@ app.add_middleware(
 # ==========================
 # Register Routes
 # ==========================
+
+app.include_router(auth_router)
 
 app.include_router(upload_router)
 app.include_router(dashboard_router)

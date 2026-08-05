@@ -1,7 +1,9 @@
 import os
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Depends
+
 from app.services.drilldown_service import drilldown_data
+from app.auth.dependencies import get_current_user
 
 router = APIRouter()
 
@@ -15,6 +17,7 @@ def get_drilldown_data(
     status: str | None = Query(None),
     month: str | None = Query(None),
     search: str | None = Query(None),
+    current_user=Depends(get_current_user),
 ):
     file_path = os.path.join("uploads", filename)
 
@@ -25,11 +28,11 @@ def get_drilldown_data(
         )
 
     return drilldown_data(
-    file_path=file_path,
-    project=project,
-    developer=developer,
-    location=location,
-    status=status,
-    month=month,
-    search=search,
-)
+        file_path=file_path,
+        project=project,
+        developer=developer,
+        location=location,
+        status=status,
+        month=month,
+        search=search,
+    )
